@@ -1,0 +1,18 @@
+[package]
+name = "Fidelity.Desktop"
+version = "0.1.0"
+description = "Unified desktop application API for Fidelity"
+
+[compilation]
+memory_model = "stack_only"
+target = "native"
+
+[build]
+sources = [
+    "src/Types.fs",
+    "src/Application.fs",
+    "src/Window.fs",
+    "src/Events.fs"
+]
+output = "fidelity_desktop"
+output_kind = "library"

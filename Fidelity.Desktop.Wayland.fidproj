@@ -1,0 +1,26 @@
+[package]
+name = "Fidelity.Desktop.Wayland"
+version = "0.1.0"
+description = "Fidelity Desktop — Wayland backend (Linux). Compilable interim API."
+authors = ["SpeakEZ Technologies, Inc."]
+
+[compilation]
+target = "cpu"
+
+[build]
+output_kind = "library"
+sources = [
+    "src/App.clef"
+]
+
+[platform]
+runtime_model = "libc"
+os = "linux"
+arch = "x86_64"
+word_size = 64
+
+[dependencies]
+# Platform.Display transitively brings Platform, Wayland, DRM, GBM, Libc, resvg
+platform-display = { path = "../Fidelity.Platform/CPU/Linux/x86_64/Fidelity.Platform.Display.fidproj" }
+# UI widget types and rendering bridge
+ui = { path = "../Fidelity.UI/Fidelity.UI.fidproj" }

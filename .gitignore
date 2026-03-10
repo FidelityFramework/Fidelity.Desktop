@@ -1,0 +1,78 @@
+## Fidelity Framework .gitignore
+
+# Build output
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+artifacts/
+
+# IDE / editor
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+.idea/
+*.sln.iml
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+
+# Mono
+mono_crash.*
+
+# .NET
+project.lock.json
+project.fragment.lock.json
+
+# Fidelity / Firefly
+.deploy-state
+temp/
+tmp/
+
+# Fable / JS output
+.fable/
+dist/
+*.js
+*.js.map
+
+# Paket / FAKE
+.paket/paket.exe
+paket-files/
+.fake/
+
+# Tooling
+.serena
+.claude
+CLAUDE.md
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# dotenv
+.env
+.dev.vars
+
