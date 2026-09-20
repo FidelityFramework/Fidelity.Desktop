@@ -21,6 +21,6 @@ word_size = 64
 
 [dependencies]
 # Platform.Display transitively brings Platform, Wayland, DRM, GBM, Libc, resvg
-platform-display = { path = "../Fidelity.Platform/CPU/Linux/x86_64/Fidelity.Platform.Display.fidproj" }
+platform-display = { path = "../Fidelity.Platform/Environments/Linux/x86_64/Fidelity.Platform.Display.fidproj" }
 # UI widget types and rendering bridge
 ui = { path = "../Fidelity.UI/Fidelity.UI.fidproj" }
