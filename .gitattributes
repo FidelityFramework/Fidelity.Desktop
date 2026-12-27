@@ -1,10 +1,10 @@
 # Auto-detect text files and normalise line endings
 * text=auto
 
-# F# source
-*.fs text diff=fsharp
-*.fsx text diff=fsharp
-*.fsproj text
+# Clef source
+*.clef text eol=lf
+*.clefx text eol=lf
+*.clefc text eol=lf
 
 # Fidelity project files
 *.fidproj text
@@ -26,7 +26,3 @@
 *.xml text
 *.yml text
 *.yaml text
-
-*.clef text eol=lf
-*.clefx text eol=lf
-*.clefc text eol=lf

@@ -50,13 +50,13 @@ project.fragment.lock.json
 temp/
 tmp/
 
-# Fable / JS output
+# JavaScript output
 .fable/
 dist/
 *.js
 *.js.map
 
-# Paket / FAKE
+# Local build tools
 .paket/paket.exe
 paket-files/
 .fake/
