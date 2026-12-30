@@ -1,5 +1,5 @@
 [package]
-name = "Fidelity.Desktop"
+name = "Desktop"
 version = "0.1.0"
 description = "Desktop applications for Wayland on Linux"
 
@@ -12,4 +12,4 @@ output = "fidelity_desktop"
 output_kind = "library"
 
 [dependencies]
-wayland = { path = "Fidelity.Desktop.Wayland.fidproj" }
+wayland = { path = "Desktop.Wayland.fidproj" }

@@ -1,19 +1,19 @@
-/// Fidelity.Desktop.App — Convenience application entry point
+/// Desktop.App — Convenience application entry point
 ///
 /// Simple runner for splash screens and demos. Takes a title and
 /// widget descriptors, handles the full Wayland lifecycle.
 ///
 /// All Wayland protocol handles are nativeint (CCS FieldLabels workaround).
-module Fidelity.Desktop.App
+module Desktop.App
 
 open Console
-open Fidelity.UI.Types
-open Fidelity.UI.Widgets
-open Fidelity.UI.Modifiers
+open UI.Types
+open UI.Widgets
+open UI.Modifiers
 open Platform.Display.Connection
 open Platform.Display.Surface
 open Platform.Display.Graphics
-open Fidelity.UI.Render
+open UI.Render
 
 /// Run a splash-screen application.
 /// Connects to Wayland, opens a window, renders two widgets, runs
@@ -21,7 +21,7 @@ open Fidelity.UI.Render
 let run (title: string) (bg: Background) (widget1: Widget) (widget2: Widget) : int =
     // Allocate globals buffer: [0]=display, [1]=compositor, [2]=xdg_wm_base, [3]=dmabuf
     let globalsRaw =
-        match Fidelity.Libc.Memory.malloc (unativeint 32) with
+        match Libc.Memory.malloc (unativeint 32) with
         | Some v -> v
         | None -> 0n
     let globals = NativePtr.ofNativeInt<nativeint> globalsRaw
@@ -30,7 +30,7 @@ let run (title: string) (bg: Background) (widget1: Widget) (widget2: Widget) : i
     match disp = 0n with
     | true ->
         Console.writeln "Failed to connect to display"
-        Fidelity.Libc.Memory.free (Some globalsRaw) |> ignore
+        Libc.Memory.free (Some globalsRaw) |> ignore
         1
     | false ->
 
@@ -39,13 +39,13 @@ let run (title: string) (bg: Background) (widget1: Widget) (widget2: Widget) : i
     | true ->
         Console.writeln "Failed to create graphics device"
         Connection.disconnect disp
-        Fidelity.Libc.Memory.free (Some globalsRaw) |> ignore
+        Libc.Memory.free (Some globalsRaw) |> ignore
         1
     | false ->
 
     // Allocate close flag — toplevelClose callback sets this to 1n
     let closeFlagRaw =
-        match Fidelity.Libc.Memory.malloc (unativeint 8) with
+        match Libc.Memory.malloc (unativeint 8) with
         | Some v -> v
         | None -> 0n
     let closeFlagPtr = NativePtr.ofNativeInt<nativeint> closeFlagRaw
@@ -58,8 +58,8 @@ let run (title: string) (bg: Background) (widget1: Widget) (widget2: Widget) : i
     match Surface.createToplevel disp compositor wmBase closeFlagRaw title "com.speakez.fidelity" with
     | None ->
         Console.writeln "Failed to create surface"
-        Fidelity.Libc.Memory.free (Some closeFlagRaw) |> ignore
-        Fidelity.Libc.Memory.free (Some globalsRaw) |> ignore
+        Libc.Memory.free (Some closeFlagRaw) |> ignore
+        Libc.Memory.free (Some globalsRaw) |> ignore
         Connection.disconnect disp
         1
     | Some surface ->
@@ -73,7 +73,7 @@ let run (title: string) (bg: Background) (widget1: Widget) (widget2: Widget) : i
     Console.writeln "Entering event loop..."
     Connection.eventLoop disp closeFlagPtr
 
-    Fidelity.Libc.Memory.free (Some closeFlagRaw) |> ignore
-    Fidelity.Libc.Memory.free (Some globalsRaw) |> ignore
+    Libc.Memory.free (Some closeFlagRaw) |> ignore
+    Libc.Memory.free (Some globalsRaw) |> ignore
     Connection.disconnect disp
     0
