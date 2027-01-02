@@ -4,6 +4,8 @@
 
 [Issues](https://forge.brdpt.dev/FidelityFramework/Desktop/issues) | [Milestones](https://forge.brdpt.dev/FidelityFramework/Desktop/milestones)
 
+> **Marked for deletion:** This one-off host repository is scheduled for deletion once [FidelityFramework/UI](https://forge.brdpt.dev/FidelityFramework/UI) `M2` absorbs the Linux Wayland host under `UI/src/Hosts/Linux/Wayland/` (tracked in [UI#13](https://forge.brdpt.dev/FidelityFramework/UI/issues/13)).
+
 ## Project files
 
 [Desktop.fidproj](Desktop.fidproj) depends on [Desktop.Wayland.fidproj](Desktop.Wayland.fidproj). The Wayland project lists the Clef source and references two sibling projects.
