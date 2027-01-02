@@ -2,6 +2,8 @@
 
 [Desktop.App](src/App.clef) opens a Wayland window for a splash screen or demo on Linux x86-64. Its `run` function takes a title, a background and two widgets. It sets up the display, presents the widgets and processes events until the window closes.
 
+[Issues](https://forge.brdpt.dev/FidelityFramework/Desktop/issues) | [Milestones](https://forge.brdpt.dev/FidelityFramework/Desktop/milestones)
+
 ## Project files
 
 [Desktop.fidproj](Desktop.fidproj) depends on [Desktop.Wayland.fidproj](Desktop.Wayland.fidproj). The Wayland project lists the Clef source and references two sibling projects.
